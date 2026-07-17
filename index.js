@@ -5,6 +5,7 @@ dotenv.config();
 import express from "express";
 
 import productsRouter from "./src/routers/products.router.js"
+import authRouter from "./src/routers/auth.router.js"
 
 const app = express();
 
@@ -26,7 +27,7 @@ app.get('/', (req, res) => {
 //routers of folder routers
 
 app.use('/api/products', productsRouter)  //'/api/products' es el prefijo que se reemplaza en el router de products.routers.js
-
+app.use('/api/auth', authRouter)
 
 //middleware for ruotes not found
 app.use((req, res) => {
